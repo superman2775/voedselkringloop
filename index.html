@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Het Ecosysteem in 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-overlay">
+        <header>
+            <h1>Het Ecosysteem</h1>
+            <p>Klik op de onderdelen om te leren hoe ze werken.</p>
+        </header>
+
+        <div id="info-panel" class="hidden">
+            <h2 id="info-title">Titel</h2>
+            <p id="info-text">Tekst</p>
+            <button id="close-btn">Sluiten</button>
+        </div>
+
+        <div id="controls">
+            <button class="nav-btn" data-target="intro">Intro</button>
+            <button class="nav-btn" data-target="producers">Producenten</button>
+            <button class="nav-btn" data-target="consumers">Consumenten</button>
+            <button class="nav-btn" data-target="decomposers">Reducenten</button>
+            <button class="nav-btn" data-target="cycle">Kringloop</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

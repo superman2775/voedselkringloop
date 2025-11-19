@@ -1,0 +1,120 @@
+:root {
+    --primary-color: #2ecc71;
+    --text-color: #ffffff;
+    --bg-overlay: rgba(0, 0, 0, 0.6);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background-color: #1a1a1a;
+    color: var(--text-color);
+}
+
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none; /* Let clicks pass through to canvas */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+}
+
+header {
+    pointer-events: auto;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#info-panel {
+    pointer-events: auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    border-radius: 1rem;
+    max-width: 500px;
+    align-self: flex-end; /* Position to the right */
+    margin-bottom: auto;
+    margin-top: 2rem;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#info-panel.hidden {
+    opacity: 0;
+    transform: translateX(20px);
+    pointer-events: none;
+}
+
+#info-panel h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+#info-panel p {
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+#close-btn {
+    background: var(--primary-color);
+    border: none;
+    padding: 0.5rem 1rem;
+    color: white;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#controls {
+    pointer-events: auto;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 1px solid var(--glass-border);
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
